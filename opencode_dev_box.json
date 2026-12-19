@@ -1,0 +1,84 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "mlx/mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit",
+  "websearch": false,
+  "permissions": [
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "bash",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ], 
+  "providers": {
+    "mlx": {
+      "name": "MLX (Local Tunnel)",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "none"
+      },
+      "models": {
+          "mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit": {
+              "name": "Qwen3-Coder-30B-A3B-Instruct-4bit",
+              "capabilities": {
+                  "tools": true
+              },
+              "limit": {
+                  "context": 65536,
+                  "output": 16384
+              }
+          },
+          "mlx-community/gpt-oss-20b-OptiQ-4bit": {
+              "name": "gpt-oss-20b-OptiQ-4bit",
+              "capabilities": {
+                  "tools": true
+              },
+              "limit": {
+                  "context": 65536,
+                  "output": 16384
+              }
+          },
+          "mlx-community/Qwen3.6-35B-A3B-4bit": {
+              "name": "Qwen3.6-35B-A3B-4bit",
+              "capabilities": {
+                  "tools": true
+              },
+              "limit": {
+                  "context": 65536,
+                  "output": 16384
+              }
+          },
+          "mlx-community/Qwen2.5-Coder-32B-Instruct-3bit": {
+              "name": "Qwen2.5-Coder-32B-Instruct-3bit(MLX)",
+              "capabilities": {
+                  "tools": true
+              },
+              "limit": {
+                  "context": 65536,
+                  "output": 16384
+              }
+          },
+          "mlx-community/Qwen2.5-Coder-32B-Instruct-4bit": {
+              "name": "Qwen2.5-Coder-32B-Instruct-4bit(MLX)",
+              "capabilities": {
+                  "tools": true
+              },
+              "limit": {
+                  "context": 65536,
+                  "output": 16384
+              }
+          }
+        }
+      }
+    }
+  }
